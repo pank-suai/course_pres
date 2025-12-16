@@ -1,96 +1,159 @@
 #import "lib/guap-template.typ": *
 
 #show: presentation.with(
-  title: [Фирменный стиль\ презентаций],
-  subtitle: [Управление цифрового развития.\ Отдел цифровой трансформации и сервисов],
+  title: [Каталог маршрутов\ городского транспорта],
+  subtitle: [Панков Василий Дмитриевич, группа М412],
+  author: ("Панков Василий Дмитриевич", ),
 )
 
-#slide(title: "Основные правила: направляющие, стили")[
+#slide(title: "Постановка задачи")[
+  Разработать программный продукт для ведения каталога маршрутов городского транспорта.
   
-  Цветовая палитра включает в себя:
-  #stack(dir: ltr, spacing: 20pt,
-    text(fill: guap-dark-blue)[Темно-синий],
-    text(fill: guap-cyan)[Голубой],
-    text(fill: guap-magenta)[Маджента],
-    text(fill: guap-red)[Красный]
-  )
+  *Основные требования:*
+  - Хранение данных: Однонаправленный линейный список.
+  - Персистентность: Сохранение данных между запусками (SQLite).
+  - Функционал:
+    - Добавление и удаление маршрутов.
+    - Просмотр списка и детальной информации.
+    - Поиск маршрута по номеру.
+    - Сортировка списка.
+    - Импорт/Экспорт данных (CSV).
 ]
 
-#slide(title: "Пример контента")[
-  Тут может быть ваш текст, графики или таблицы.
-  
-  #v(1cm)
-  #align(center)[
-    #rect(width: 80%, height: 4cm, fill: guap-blue.lighten(90%), radius: 0pt, stroke: (paint: guap-blue, dash: "dashed"))[
-       #align(center + horizon)[Место для картинки или диаграммы]
+#slide(title: "Технологии")[
+  #grid(
+    columns: (1fr, 1fr),
+    rows: (1fr, 1fr),
+    gutter: 40pt,
+    align(center + horizon)[
+      #image("images/java-logo.png", height: 120pt)
+      #v(0.5em)
+      #text(size: 18pt, weight: "bold")[Java 17]
+    ],
+    align(center + horizon)[
+      #box(width: 180pt, height: 120pt, fill: rgb("#007396"), radius: 10pt)[
+        #align(center + horizon)[
+          #text(size: 32pt, weight: "bold", fill: white)[JavaFX]
+        ]
+      ]
+      #v(0.5em)
+      #text(size: 18pt, weight: "bold")[JavaFX 21]
+    ],
+    align(center + horizon)[
+      #box(width: 180pt, height: 120pt, fill: rgb("#003B57"), radius: 10pt)[
+        #align(center + horizon)[
+          #text(size: 28pt, weight: "bold", fill: white)[SQLite]
+        ]
+      ]
+      #v(0.5em)
+      #text(size: 18pt, weight: "bold")[SQLite]
+    ],
+    align(center + horizon)[
+      #image("images/gradle-logo.png", height: 120pt)
+      #v(0.5em)
+      #text(size: 18pt, weight: "bold")[Gradle]
     ]
-  ]
-]
-
-#slide(title: "Таблица")[
-  #table(
-    columns: 3,
-   [Параметр], [Описание], [Значение],
-  
-  // Остальные строки будут обычными
-  [Абзац], [Отступ первой строки], [1.25 см],
-  [Шрифт], [Основной шрифт презентации], [Arial],
-  [Размер шрифта], [Рекомендуемый размер текста], [20 pt],
-    
   )
 ]
 
 #slide-text-image(
-  title: "Текст и рисунок в двух колонках",
+  title: "Архитектура приложения",
   [
-    _Информационная безопасность_
-    (англ. Information Security) — практика предотвращения несанкционированного доступа, использования, раскрытия, искажения, изменения...
+    Использована *Clean Architecture* для разделения ответственности:
     
-    #v(0.5em)
-    Это универсальное понятие применяется вне зависимости от формы, которую могут принимать данные (электронная или, например, физическая).
+    - *Data Layer*: Работа с БД и моделями данных.
+    - *Domain Layer*: Бизнес-логика, связный список, алгоритмы поиска и сортировки.
+    - *UI Layer*: Графический интерфейс на JavaFX.
     
-    #v(0.5em)
-    Основная задача информационной безопасности — сбалансированная защита конфиденциальности, целостности и доступности данных.
+    Паттерн *MVVM* связывает интерфейс и логику.
   ],
-  // Вместо картинки - прямоугольник, чтобы увидеть скругление
-  rect(width: 100%, height: 300pt, fill: gray.lighten(50%))[
-     #align(center + horizon)[Фотография здания]
-  ],
-  caption: "Подпись рисунка"
+  image("images/architecture.png", width: 90%),
+  caption: "Слои чистой архитектуры"
 )
 
-#slide-cols(
-  title: "Две колонки (списки)",
-  [
-    *Левая колонка:*
-    - Пункт 1
-    - Пункт 2
-    - Пункт 3
-  ],
-  [
-    *Правая колонка:*
-    - Пункт A
-    - Пункт B
-    - Пункт C
+#slide(title: "Структура проекта")[
+  #align(center)[
+    #image("images/components-diagram.png", height: 100%)
   ]
-)
+]
 
-#slide(title: "Динамический слайд (polylux)")[
-  Мы можем показывать пункты по очереди:
-  
-  #uncover(2)[- Пункт 1 (появится на 2-м шаге)]
-  #uncover(3)[- Пункт 2 (появится на 3-м шаге)]
-  #uncover("4-")[- Пункт 3 (с 4-го шага и далее)]
+#slide(title: "База данных")[
+  #align(center)[
+    #image("images/db-diagram.png", height: 100%)
+  ]
+]
+
+#slide(title: "Реализованные алгоритмы")[
+  *Линейный поиск (Linear Search)*
+  - Поиск маршрута по номеру.
+  - Последовательный проход от головы списка до конца.
+  - Сложность: $O(n)$.
+
+  #v(1em)
+
+  *Сортировка вставками (Insertion Sort)*
+  - Упорядочивание маршрутов по номеру.
+  - Простая реализация для однонаправленного связного списка.
+  - Построение отсортированного списка путем вставки элементов на нужные позиции.
+  - Сложность: $O(n^2)$, эффективна для малых объемов данных.
+]
+
+#slide(title: "Главное окно")[
+  #align(center + horizon)[
+    #image("images/main-screen.png", height: 100%)
+  ]
+]
+
+#slide(title: "Добавление маршрута")[
+  #align(center + horizon)[
+    #image("images/add-route.png", height: 90%)
+  ]
+]
+
+#slide(title: "Поиск маршрута")[
+  #align(center + horizon)[
+    #image("images/search-screen.png", height: 100%)
+  ]
+]
+
+#slide(title: "Сортировка")[
+  #align(center + horizon)[
+    #image("images/sorted-screen.png", height: 100%)
+  ]
+]
+
+#slide(title: "Управление депо")[
+  #align(center + horizon)[
+    #image("images/depots-screen.png", height: 100%)
+  ]
+]
+
+#slide(title: "Экспорт данных")[
+  #align(center + horizon)[
+    #image("images/export-screen.png", height: 100%)
+  ]
+]
+
+#slide(title: "Выводы")[
+  *Текущее состояние:*
+  - Локальное desktop-приложение, демонстрирующее минималистическую версию системы управления маршрутами.
+  - Реализованы базовые структуры данных и алгоритмы в учебных целях.
+
+  *Пути развития для глобального использования:*
+  - *Разделение архитектуры*: Выделить фронтенд (web/mobile) и бэкенд (REST API).
+  - *Замена БД*: Использовать PostgreSQL для лучшей производительности и масштабируемости.
+  - *Усложнение структуры*: Добавить микросервисную архитектуру, кэширование, очереди сообщений.
+  - *Новый функционал*: Мониторинг в реальном времени, интеграция с внешними сервисами, аналитика.
 ]
 
 #final-slide(
   contacts: [
-    Контактные данные
+    Панков Василий Дмитриевич
     #v(0.5em)
     #text(size: 16pt, fill: gray)[
-      Телефон: +7 (812) 000-00-00 \
-      Email: info\@guap.ru
+      Студент ГУАП \
+      Группа М412
     ]
   ],
-  qr-code: "images/guap-logo.png" // Замените на путь к вашему QR-коду
+  qr-code: "https://github.com/pank-suai/course"
 )
